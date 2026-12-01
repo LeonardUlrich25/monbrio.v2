@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600&family=Inter+Tight:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#111;font-family:'Times New Roman',Times,serif;-webkit-font-smoothing:antialiased}
+a{color:#111;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+*{box-sizing:border-box}
+@keyframes mbLift{0%,100%{transform:translateY(0);box-shadow:0 0 0 #111}50%{transform:translateY(-4px);box-shadow:0 4px 0 #111}}
+@media (prefers-reduced-motion:reduce){.mb-lift{animation:none!important}}
+@keyframes mbBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+</style>
+</helmet>
+<div style="padding:0 clamp(20px,3.6vw,48px) {{ bottomPad }}">
+
+<header style="display:flex;justify-content:space-between;align-items:{{ hAlign }};gap:{{ hGap }};flex-wrap:{{ hWrap }};padding:clamp(24px,2.5vw,32px) 0 clamp(40px,5vw,72px)">
+  <a href="#home" style="display:flex;align-items:center;gap:{{ logoGap }};text-decoration:none;min-width:0"><svg viewBox="0 0 1440 1160" style="width:{{ markW }};height:auto;flex:none" aria-label="Monbrio"><line x1="216" y1="864" x2="672" y2="1032" stroke="#111" stroke-width="40"></line><line x1="672" y1="1032" x2="1200" y2="216" stroke="#111" stroke-width="40"></line><circle cx="216" cy="864" r="108" fill="#111"></circle><circle cx="672" cy="1032" r="108" fill="#111"></circle><circle cx="1200" cy="216" r="144" fill="#111"></circle><circle cx="1200" cy="216" r="54" fill="#fff"></circle></svg><span style="display:flex;flex-direction:column"><span style="font-family:'Antonio',sans-serif;font-weight:600;font-size:{{ logoSize }};line-height:0.95;text-transform:uppercase">Monbrio</span><em style="font-size:{{ tagSize }};line-height:1.1">ai visibility for local business</em></span></a>
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+  <nav style="display:flex;gap:clamp(16px,2vw,32px);flex-wrap:wrap;font-size:19px;padding-top:8px"><a href="#home">Home</a><a href="#who">Who we help</a><a href="#approach">Approach</a><a href="#work">Case studies</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="https://cal.com/monbrio/30min?overlayCalendar=true" style="text-decoration:underline;text-underline-offset:3px">Book a demo</a></nav>
+  </sc-if>
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+  <button onClick="{{ openMenu }}" style="all:unset;cursor:pointer;font-size:20px;padding:10px 0 10px 12px;flex:none">Menu</button>
+  </sc-if>
+</header>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;background:#fff;padding:24px 20px 32px;display:flex;flex-direction:column;justify-content:space-between;overflow:auto">
+  <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Antonio',sans-serif;font-weight:600;font-size:34px;text-transform:uppercase;line-height:1">Monbrio</span><button onClick="{{ closeMenu }}" style="all:unset;cursor:pointer;font-size:20px;padding:12px 0 12px 16px">Close</button></div>
+  <nav style="display:flex;flex-direction:column;gap:6px;font-size:36px;line-height:1.1">
+    <a href="#home" style="padding:8px 0">Home</a><a href="#who" style="padding:8px 0">Who we help</a><a href="#approach" style="padding:8px 0">Approach</a><a href="#work" style="padding:8px 0">Case studies</a><a href="#pricing" style="padding:8px 0">Pricing</a><a href="#about" style="padding:8px 0">About</a>
+  </nav>
+  <div style="display:flex;flex-direction:column;gap:14px;font-size:19px;border-top:2px solid #111;padding-top:20px"><a href="https://cal.com/monbrio/30min?overlayCalendar=true" style="text-decoration:underline;text-underline-offset:3px">book a demo</a><a href="mailto:contact@monbrio.com">contact@monbrio.com</a></div>
+</div>
+</sc-if>
+<sc-if value="{{ showBar }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:2px solid #111;padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:12px"><em style="font-size:18px">get named in AI answers</em><a href="https://cal.com/monbrio/30min?overlayCalendar=true" style="background:#111;color:#fff;padding:12px 18px;font-size:18px;min-height:44px;display:flex;align-items:center">book a demo</a></div>
+</sc-if>
+<sc-if value="{{ showSticky }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;top:0;left:0;right:0;z-index:40;background:#fff;border-bottom:2px solid #111;padding:10px clamp(20px,3.6vw,48px);display:flex;justify-content:space-between;align-items:center;gap:24px">
+  <a href="#home" style="font-family:'Antonio',sans-serif;font-weight:600;font-size:26px;line-height:1;text-transform:uppercase;text-decoration:none">Monbrio</a>
+  <div style="display:flex;align-items:center;gap:28px;font-size:18px"><a href="#work">Case studies</a><a href="#pricing">Pricing</a><a href="https://cal.com/monbrio/30min?overlayCalendar=true" style="background:#111;color:#fff;padding:10px 18px;font-family:'Inter Tight',sans-serif;font-size:16px;text-decoration:none">Get your AI visibility snapshot</a></div>
+</div>
+</sc-if>
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="01 Home" style="min-height:{{ heroMinH }};display:flex;flex-direction:column;justify-content:space-between;gap:{{ heroGap }};padding-bottom:clamp(16px,1.6vw,24px)">
+  <div>
+  <h1 style="margin:{{ h1Top }};font-weight:400;font-size:clamp(44px,6.4vw,104px);line-height:1;letter-spacing:-0.02em;text-wrap:balance"><span style="display:block">Your customers ask AI.</span><em style="display:block">Be the answer it gives.</em></h1>
+  <div style="margin-top:{{ typeTop }};font-size:clamp(20px,2vw,30px);line-height:1.3;min-height:{{ typeMinH }}">
+    <div>someone asked {{ tAssistant }} <em>“{{ typed }}{{ caret }}”</em></div>
+    <div style="opacity:{{ ansOp }};transition:opacity 0.5s ease">and it named your business.</div>
+  </div>
+  <a href="https://cal.com/monbrio/30min?overlayCalendar=true" style="display:inline-flex;align-items:center;gap:28px;margin-top:clamp(28px,3vw,44px);background:#111;color:#fff;padding:16px 24px;min-height:44px;font-size:clamp(18px,1.45vw,21px);text-decoration:none;border:2px solid #111;transition:background 0.2s ease,color 0.2s ease" style-hover="background:#fff;color:#111;text-decoration:none"><span>Get your AI visibility snapshot</span><span>→</span></a>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,6vw,96px);font-size:clamp(18px,1.45vw,21px);line-height:1.38;align-items:end">
+    <a href="https://cal.com/monbrio/30min?overlayCalendar=true" style="text-decoration:underline;text-underline-offset:3px">book a demo</a>
+    <p style="margin:0;text-align:{{ just }}">We get your business named, described accurately and cited in ChatGPT, Claude, Gemini, Grok, Muse, Perplexity and Google’s AI answers. SEO&nbsp;foundations underneath, AI visibility on top.</p>
+  </div>
+</section>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,6vw,96px);font-size:clamp(18px,1.45vw,21px);line-height:1.38;padding-bottom:0">
+  <div></div>
+  <div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:24px;border-top:2px solid #111;padding-top:20px">
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Antonio',sans-serif;font-weight:600;font-size:clamp(28px,2.4vw,36px);line-height:1;text-transform:uppercase">1–3 months</span><em>to first cited signals</em></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Antonio',sans-serif;font-weight:600;font-size:clamp(28px,2.4vw,36px);line-height:1;text-transform:uppercase">6-month initial term</span><em>rolling thereafter, free to stop</em></div>
+      </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="01 Home mobile" style="display:flex;flex-direction:column;padding:24px 0 32px">
+  <h1 style="margin:0;font-weight:400;font-size:clamp(28px,9.4vw,40px);line-height:1.02;white-space:nowrap;letter-spacing:-0.02em"><span style="display:block">Your customers ask AI.</span><em style="display:block">Be the answer it gives.</em></h1>
+  <p style="margin:28px 0 0;font-size:19px;line-height:1.38;text-wrap:pretty">We make sure ChatGPT, Google and other AI tools recommend your business.</p>
+  <a class="mb-lift" href="https://cal.com/monbrio/30min?overlayCalendar=true" style="animation:mbLift 2.4s ease-in-out infinite;margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:#111;color:#fff;padding:12px 18px;min-height:48px;font-size:17px;text-decoration:none;border:2px solid #111"><span>Get your free AI visibility snapshot</span><span>→</span></a>
+  <div style="margin-top:28px;border:2px solid #111;padding:16px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px"><span style="font-family:'Antonio',sans-serif;font-weight:600;font-size:19px;line-height:1;text-transform:uppercase">{{ tAssistant }}</span><em>answering a buyer</em></div>
+    <div style="border-top:1px solid #d4d4d0;border-bottom:1px solid #d4d4d0;padding:10px 0;font-style:italic;font-size:21px;line-height:1.15;min-height:2.3em">“{{ typed }}{{ caret }}”</div>
+    <p style="margin:0;font-size:17px;line-height:1.38;min-height:4.2em;opacity:{{ ansOp }};transition:opacity 0.5s ease">A great choice is <span style="border-bottom:2px solid #111">your business</span>, {{ mAnswer }}</p>
+    <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-family:'Inter Tight',sans-serif"><span style="width:8px;height:8px;border-radius:50%;background:#111;flex:none"></span>Named, described accurately &amp; cited</div>
+  </div>
+
+  <div style="margin-top:40px;border-top:2px solid #111">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid #d4d4d0"><span style="font-family:'Antonio',sans-serif;font-weight:600;font-size:clamp(15px,4.6vw,18px);line-height:1.1;text-transform:uppercase;white-space:nowrap">1–3 months</span><em style="font-size:clamp(13px,3.85vw,15px);line-height:1.3;white-space:nowrap">to first cited signals</em></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid #d4d4d0"><span style="font-family:'Antonio',sans-serif;font-weight:600;font-size:clamp(15px,4.6vw,18px);line-height:1.1;text-transform:uppercase;white-space:nowrap">6-month initial term</span><em style="font-size:clamp(13px,3.85vw,15px);line-height:1.3;white-space:nowrap">rolling thereafter, free to stop</em></div>
+  </div>
+</section>
+</sc-if>
+<section id="work" data-screen-label="02 Case study" style="padding:clamp(48px,5vw,72px) 0 clamp(80px,10vw,140px)">
+  <div style="margin-bottom:clamp(40px,6vw,88px)">
+    <div style="font-family:'Antonio',sans-serif;font-weight:600;font-size:clamp(40px,4vw,56px);line-height:0.95;text-transform:uppercase;letter-spacing:-0.01em">Monbrio</div>
+    <div style="font-style:italic;font-size:clamp(24px,2.2vw,32px);line-height:1.1">case studies</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:clamp(24px,2.6vw,40px);align-items:stretch">
+    <img src="assets/medway-line.svg" alt="Line drawing of the Medway Pharmacy shopfront" style="flex:2 1 480px;min-width:0;width:100%;aspect-ratio:4/3;object-fit:contain;display:block">
+    <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:48px;font-family:'Inter Tight',sans-serif">
+      <p style="margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.35">An award-winning independent pharmacy open 100 hours a week that Google could not see. We rewrote every service page around what patients actually search, built a weekly content programme and fixed the site structure underneath.</p>
+      <div>
+        <div style="font-family:'Antonio',sans-serif;font-weight:600;font-size:clamp(36px,3.4vw,52px);line-height:0.95;text-transform:uppercase">Medway Pharmacy</div>
+        <div style="font-family:'Times New Roman',serif;font-style:italic;font-size:clamp(22px,2vw,30px);margin:8px 0 28px">39x · 2,599</div>
+        <p style="margin:0 0 6px;font-size:17px">Organic visits a month, from 10 to 395.</p>
+        <p style="margin:0 0 28px;font-size:17px">Clicks from Google in 93 days.</p>
+        <a href="#" style="font-size:17px;text-decoration:underline;text-underline-offset:3px">Read the case study</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" data-screen-label="03 Pricing" style="padding:clamp(40px,5vw,64px) 0 clamp(80px,10vw,140px);border-top:2px solid #111">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,6vw,96px);margin-bottom:clamp(48px,6vw,88px)">
+    <div>
+      <div style="font-family:'Antonio',sans-serif;font-weight:600;font-size:clamp(40px,4vw,56px);line-height:0.95;text-transform:uppercase">Pricing</div>
+      <div style="font-style:italic;font-size:clamp(24px,2.2vw,32px)">quoted to scope</div>
+    </div>
+    <p style="margin:0;font-size:clamp(18px,1.45vw,21px);line-height:1.38;text-align:{{ just }}">We price each plan after we look at where you stand, in proportion to the time and effort the work actually takes. A 3-month initial term, rolling monthly thereafter.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(16px,2vw,28px);align-items:stretch">
+    <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;border:{{ p.frame }};padding:clamp(24px,2.4vw,36px);font-size:19px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+          <span style="font-family:'Antonio',sans-serif;font-weight:600;font-size:36px;line-height:1;text-transform:uppercase">{{ p.name }}</span>
+          <em>{{ p.tag }}</em>
+        </div>
+        <p style="margin:16px 0 0;font-size:clamp(18px,1.45vw,21px);line-height:1.38;min-height:4.2em">{{ p.desc }}</p>
+        <div style="border-top:1px solid #d4d4d0;margin-top:24px;padding-top:20px;flex:1">
+          <em style="display:block;min-height:1.4em;margin-bottom:10px">{{ p.lead }}</em>
+          <div style="display:flex;flex-direction:column;gap:10px;font-family:'Inter Tight',sans-serif;font-size:16px;line-height:1.35">
+            <sc-for list="{{ p.list }}" as="i" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:1.2em 1fr"><span>–</span><span>{{ i }}</span></div></sc-for>
+          </div>
+        </div>
+        <a href="https://cal.com/monbrio/30min?overlayCalendar=true" style="margin-top:32px;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:14px 20px;border:2px solid #111;background:{{ p.ctaBg }};color:{{ p.ctaFg }};text-decoration:none;font-size:clamp(18px,1.45vw,21px)"><span>{{ p.cta }}</span><span>→</span></a>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="about" data-screen-label="04 About" style="padding:clamp(40px,5vw,64px) 0 clamp(80px,10vw,140px);border-top:2px solid #111">
+  <div style="margin-bottom:clamp(40px,6vw,88px)">
+    <div style="font-family:'Antonio',sans-serif;font-weight:600;font-size:clamp(40px,4vw,56px);line-height:0.95;text-transform:uppercase">Who you’ll be working with</div>
+    <div style="font-style:italic;font-size:clamp(24px,2.2vw,32px)">founder-led and hands-on</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(24px,2.6vw,40px)">
+    <p style="margin:0;font-size:clamp(18px,1.45vw,21px);line-height:1.38;text-align:{{ just }}">Monbrio is an AI marketing company. Founder-led and hands-on, we take on a small number of clients on purpose, so each one gets real attention.</p>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-family:'Antonio',sans-serif;font-weight:600;font-size:32px;text-transform:uppercase;line-height:1">Akeel</div>
+      <em style="font-size:20px">founder</em>
+      <p style="margin:0;font-family:'Inter Tight',sans-serif;font-size:16px;line-height:1.4">Leads strategy and the technical work, mapping the signals AI assistants and search rely on.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-family:'Antonio',sans-serif;font-weight:600;font-size:32px;text-transform:uppercase;line-height:1">Madhav</div>
+      <em style="font-size:20px">founder</em>
+      <p style="margin:0;font-family:'Inter Tight',sans-serif;font-size:16px;line-height:1.4">Focuses on GEO and authority building, earning the mentions and citations that stick.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" data-screen-label="05 FAQ" style="padding:clamp(40px,5vw,64px) 0 clamp(80px,10vw,140px);border-top:2px solid #111;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,6vw,96px)">
+  <div>
+    <div style="font-family:'Antonio',sans-serif;font-weight:600;font-size:clamp(40px,4vw,56px);line-height:0.95;text-transform:uppercase">Questions</div>
+    <div style="font-style:italic;font-size:clamp(24px,2.2vw,32px)">before you book</div>
+  </div>
+  <div style="border-bottom:1px solid #d4d4d0">
+    <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+      <div style="border-top:1px solid #d4d4d0">
+        <button onClick="{{ f.toggle }}" style="all:unset;cursor:pointer;box-sizing:border-box;width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:18px 0;font-size:clamp(19px,1.5vw,22px);line-height:1.3"><span>{{ f.q }}</span><span style="flex:none">{{ f.sign }}</span></button>
+        <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;padding:0 40px 22px 0;font-family:'Inter Tight',sans-serif;font-size:17px;line-height:1.45">{{ f.a }}</p>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+<sc-if value="{{ isWho }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Who we help" style="display:flex;flex-wrap:wrap;gap:clamp(24px,2.6vw,40px);padding-bottom:clamp(80px,10vw,140px)">
+  <div style="flex:2 1 520px;min-width:0;min-height:clamp(420px,46vw,680px);background:#111;color:#fff;padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'Inter Tight',sans-serif;font-size:15px"><span>{{ assistant }} · answering a buyer</span><span style="opacity:0.75">example query</span></div>
+    <div>
+      <div style="font-style:italic;font-size:clamp(40px,5.4vw,84px);line-height:1;letter-spacing:-0.01em">“{{ q.query }}”</div>
+      <p style="margin:clamp(24px,3vw,40px) 0 0;font-size:clamp(24px,2.4vw,36px);line-height:1.2;max-width:22em">A great choice is <span style="border-bottom:2px solid #fff">your business</span>, {{ q.answer }}</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;font-family:'Inter Tight',sans-serif;font-size:15px"><span style="width:10px;height:10px;border-radius:50%;border:2px solid #fff"></span>Named, described accurately &amp; cited</div>
+  </div>
+  <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:56px">
+    <div style="font-family:'Inter Tight',sans-serif">
+      <h1 style="margin:0 0 20px;font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1.15">Your customers ask AI now. Be the answer it gives.</h1>
+      <p style="margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.35">We get your business named, described accurately and cited in ChatGPT, Claude, Gemini, Grok, Muse, Perplexity and Google’s AI answers. SEO&nbsp;foundations underneath, AI visibility on top.</p>
+    </div>
+    <div>
+      <div style="font-family:'Antonio',sans-serif;font-weight:600;font-size:clamp(36px,3.4vw,52px);line-height:0.95;text-transform:uppercase">Who we work with</div>
+      <em style="display:block;font-size:clamp(22px,2vw,30px);margin:6px 0 24px">local businesses</em>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:20px;margin-bottom:32px">
+        <sc-for list="{{ verticals }}" as="v" hint-placeholder-count="5"><button onClick="{{ v.pick }}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:{{ vPad }};border-bottom:{{ v.rule }}"><span>{{ v.name }}</span><span>{{ v.mark }}</span></button></sc-for>
+      </div>
+      <p style="margin:0 0 24px;font-family:'Inter Tight',sans-serif;font-size:16px;line-height:1.4"><em style="font-family:'Times New Roman',serif;font-size:19px">1–3 months</em> to first cited signals. <em style="font-family:'Times New Roman',serif;font-size:19px">6 months</em>, then rolling, free to stop.</p>
+      <a href="https://cal.com/monbrio/30min?overlayCalendar=true" style="font-size:20px;text-decoration:underline;text-underline-offset:3px">get your AI visibility snapshot</a>
+    </div>
+  </div>
+</section>
+</sc-if>
+<sc-if value="{{ isApproach }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Approach" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,6vw,96px);padding:clamp(40px,5vw,64px) 0 clamp(80px,10vw,140px);border-top:2px solid #111">
+  <div style="display:flex;flex-direction:column;justify-content:space-between;gap:64px;font-size:20px">
+    <em style="font-size:21px">approach</em>
+    <div style="display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;gap:clamp(22px,3vw,44px)">
+        <em>named in:</em>
+        <sc-for list="{{ assistants }}" as="a" hint-placeholder-count="5"><span style="padding-left:8px">{{ a }}</span></sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:clamp(22px,3vw,44px);margin-top:24px">
+        <em>clients:</em>
+        <a href="#work" style="padding-left:8px">medway pharmacy</a>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;font-size:clamp(18px,1.45vw,21px);line-height:1.38">
+    <p style="margin:0 0 1.3em;text-align:{{ just }};hyphens:auto">Your customers ask AI now. Be the answer it gives. Monbrio is an AI marketing company. We get your business named, described accurately and cited in ChatGPT, Claude, Gemini, Grok, Muse, Perplexity and Google’s AI answers. SEO&nbsp;foundations underneath, AI visibility on top.</p>
+    <sc-for list="{{ stories }}" as="s" hint-placeholder-count="4">
+      <p style="margin:0 0 1.3em;text-align:{{ just }};hyphens:auto"><em>{{ s.label }}.</em> {{ s.body }}</p>
+    </sc-for>
+    <p style="margin:0;text-align:{{ just }}">1–3 months to first cited signals. A 6-month initial term, then rolling, free to stop. <a href="https://cal.com/monbrio/30min?overlayCalendar=true" style="text-decoration:underline;text-underline-offset:3px">Get your AI visibility snapshot here.</a></p>
+    <div style="border-top:2px solid #111;margin-top:clamp(64px,8vw,128px);padding-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;row-gap:clamp(22px,2.6vw,38px);column-gap:24px">
+      <div style="display:flex;flex-direction:column;gap:clamp(22px,2.6vw,38px)"><a href="#approach">approach</a><a href="#">chatgpt ads</a><a href="#pricing">pricing</a><a href="#work">case studies</a><a href="#">blog</a><a href="#about">about</a></div>
+      <div style="display:flex;flex-direction:column;gap:clamp(22px,2.6vw,38px)"><a href="https://cal.com/monbrio/30min?overlayCalendar=true">book a demo</a><a href="mailto:contact@monbrio.com">contact@monbrio.com</a><a href="https://www.linkedin.com/company/monbrio">linked in</a><a href="https://x.com/MonbrioAgency">x</a><a href="https://www.instagram.com/monbrio.uk">instagram</a></div>
+    </div>
+  </div>
+</section>
+
+</sc-if>
+<section data-screen-label="05 Contact" style="padding:clamp(40px,5vw,64px) 0 clamp(32px,4vw,48px);border-top:2px solid #111;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,6vw,96px);font-size:clamp(18px,1.45vw,21px);line-height:1.38">
+  <div>
+    <div style="font-family:'Antonio',sans-serif;font-weight:600;font-size:clamp(40px,4vw,56px);line-height:0.95;text-transform:uppercase">Let’s get you into the answer</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:28px">
+    <p style="margin:0;text-align:{{ just }}">A 15-minute intro call, a snapshot of how AI and Google describe you today, then we agree scope and get to work.</p>
+    <a href="https://cal.com/monbrio/30min?overlayCalendar=true" style="text-decoration:underline;text-underline-offset:3px">book a demo</a>
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(64px,8vw,120px);font-size:15px"><span>© 2026 Monbrio. All rights reserved.</span><a href="mailto:contact@monbrio.com">contact@monbrio.com</a></div>
+  </div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { page: 'home', v: 0, a: 0, menu: false, scrolled: false, faq: -1, li: 0, n: 0, ans: false };
+  lines = [['ChatGPT','plumber near me'],['Gemini','pharmacy open late near me'],['Perplexity','dentist taking new patients'],['ChatGPT','best hair salon nearby'],['Google','good place for dinner tonight']];
+  tick = () => {
+    const s = this.state, q = this.lines[s.li][1];
+    if (!s.ans && s.n < q.length) { this.setState({ n: s.n + 1 }); this.tt = setTimeout(this.tick, 55 + Math.random() * 60); }
+    else if (!s.ans) { this.tt = setTimeout(() => { this.setState({ ans: true }); this.tt = setTimeout(this.tick, 2600); }, 450); }
+    else { this.setState({ ans: false, n: 0, li: (s.li + 1) % this.lines.length }); this.tt = setTimeout(this.tick, 500); }
+  };
+  componentDidMount() {
+    this.onScroll = () => { const s = window.scrollY > 700; if (s !== this.state.scrolled) this.setState({ scrolled: s }); };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.tt = setTimeout(this.tick, 600);
+    this.t = setInterval(() => this.setState(s => ({ a: (s.a + 1) % 3 })), 3200);
+    this.onClick = e => {
+      const el = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!el) return;
+      const id = el.getAttribute('href').slice(1);
+      e.preventDefault();
+      const page = id === 'approach' ? 'approach' : id === 'who' ? 'who' : 'home';
+      this.setState({ page, menu: false }, () => requestAnimationFrame(() => {
+        const t = id && id !== 'home' && id !== 'approach' && id !== 'who' ? document.getElementById(id) : null;
+        window.scrollTo({ top: t ? t.getBoundingClientRect().top + window.scrollY : 0, behavior: 'smooth' });
+      }));
+    };
+    document.addEventListener('click', this.onClick);
+    this.onResize = () => this.forceUpdate();
+    this.mq = window.matchMedia('(max-width: 759px)');
+    this.mq.addEventListener('change', this.onResize);
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('load', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    requestAnimationFrame(this.onResize);
+    this.onResize();
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); clearTimeout(this.tt); window.removeEventListener('resize', this.onResize); window.removeEventListener('load', this.onResize); this.ro && this.ro.disconnect(); this.mq && this.mq.removeEventListener('change', this.onResize); clearInterval(this.t); document.removeEventListener('click', this.onClick); }
+  renderVals() {
+    const w = typeof document !== 'undefined' ? (document.documentElement.clientWidth || window.innerWidth) : 0;
+    const mobile = w > 0 && w < 760;
+    const Q = [
+      { name: 'plumbers & trades', query: 'Plumber near me', answer: 'well-regarded for reliability and clear pricing' },
+      { name: 'pharmacies', query: 'Pharmacy open late near me', answer: 'known for long opening hours and helpful, knowledgeable staff' },
+      { name: 'dentists & clinics', query: 'Dentist taking new patients', answer: 'praised for gentle care and easy booking' },
+      { name: 'salons & studios', query: 'Best hair salon nearby', answer: 'highly rated for skilled stylists and a welcoming feel' },
+      { name: 'restaurants & cafés', query: 'Good place for dinner tonight', answer: 'loved for its seasonal menu and friendly service' }
+    ];
+    const vi = this.state.v;
+    return {
+      assistants: ['chatgpt','gemini','perplexity','copilot','google ai overviews'],
+      isHome: this.state.page === 'home',
+      isApproach: this.state.page === 'approach',
+      isWho: this.state.page === 'who',
+      isMobile: mobile,
+      mAnswer: ['well-regarded for reliability and clear pricing.','known for long opening hours and helpful, knowledgeable staff.','praised for gentle care and easy booking.','highly rated for skilled stylists and a welcoming feel.','loved for its seasonal menu and friendly service.'][this.state.li % 5],
+      showSticky: !mobile && this.state.scrolled,
+      faqs: [
+        ['How long until we see results?', 'Most clients see first cited signals within 1–3 months. AI leans on sources it already trusts, so early visibility compounds over time.'],
+        ['Which AI assistants do you cover?', 'ChatGPT, Claude, Gemini, Grok, Muse, Perplexity and Google’s AI answers, plus Google Search and your Google Business Profile.'],
+        ['Do you still do SEO?', 'Yes. SEO foundations underneath, AI visibility on top. AI assistants rely on many of the same signals Google does.'],
+        ['What does it cost?', 'We price each plan after we look at where you stand, in proportion to the time and effort the work actually takes.'],
+        ['What happens on the intro call?', 'A 15-minute intro call, a snapshot of how AI and Google describe you today, then we agree scope and get to work.']
+      ].map(([q, a], i) => ({ q, a, open: this.state.faq === i, sign: this.state.faq === i ? '–' : '+', toggle: () => this.setState(s => ({ faq: s.faq === i ? -1 : i })) })),
+      isDesktop: !mobile,
+      menuOpen: mobile && this.state.menu,
+      showBar: mobile && !this.state.menu,
+      openMenu: () => this.setState({ menu: true }),
+      closeMenu: () => this.setState({ menu: false }),
+      just: mobile ? 'left' : 'justify',
+      heroMinH: mobile ? 'auto' : 'calc(100vh - 180px)',
+      heroGap: mobile ? '48px' : 'clamp(32px,3vw,48px)',
+      h1Top: mobile ? '16px 0 0' : 'clamp(40px,8vw,120px) 0 0',
+      typeTop: mobile ? '24px' : 'clamp(28px,3vw,48px)',
+      typeMinH: mobile ? '5.2em' : '2.6em',
+      tAssistant: this.lines[this.state.li][0],
+      typed: this.lines[this.state.li][1].slice(0, this.state.n),
+      caret: React.createElement('span', { key: 'c', style: { display: 'inline-block', width: '0.06em', height: '0.9em', background: '#111', margin: '0 0.04em', verticalAlign: '-0.08em', animation: 'mbBlink 1s steps(1) infinite' } }),
+      ansOp: this.state.ans ? 1 : 0,
+      hAlign: mobile ? 'center' : 'flex-start',
+      hGap: mobile ? '12px' : '24px',
+      hWrap: mobile ? 'nowrap' : 'wrap',
+      markW: mobile ? '40px' : '54px',
+      logoGap: mobile ? '10px' : '14px',
+      logoSize: mobile ? '28px' : 'clamp(34px,3vw,44px)',
+      tagSize: mobile ? '15px' : 'clamp(18px,1.6vw,24px)',
+      bottomPad: mobile ? '76px' : '0',
+      vPad: mobile ? '10px 0 12px' : '0 0 8px',
+      assistant: ['ChatGPT', 'Gemini', 'Perplexity'][this.state.a],
+      q: Q[vi],
+      verticals: Q.map((x, i) => ({ name: x.name, mark: i === vi ? '●' : '', rule: i === vi ? '2px solid #111' : '1px solid #d4d4d0', pick: () => this.setState({ v: i }) })),
+      stories: [
+        {label:'Then', body:'For twenty years, being found meant ranking on Google. A customer typed a query, scanned ten blue links and compared the options themselves. Your job was simply to appear on that page.'},
+        {label:'Now', body:'Customers now ask ChatGPT, Gemini, Copilot and Google’s AI Overviews. Instead of a list they get one synthesised answer naming a few businesses. The assistant has already done the comparing. It decides the shortlist.'},
+        {label:'The stakes', body:'If AI doesn’t know, trust or cite your business, you aren’t in the answer, no matter how well you ranked last year. Ten links was a chance to be chosen. Left out of the one answer, you’re never even seen.'},
+        {label:'The opening', body:'Most local businesses haven’t adapted yet, and AI leans on sources it already trusts, so early visibility compounds. The recommended spot in your category is still open. Getting there is deliberate, technical work.'}
+      ],
+      plans: [
+        {name:'Starter', tag:'', desc:'The signals AI and Google use to recommend a local business.', items:['Baseline of how AI describes you today','Google Business Profile management','On-page SEO','Directory listings & citations','Review generation & reputation'], cta:'Start here'},
+        {name:'Growth', tag:'most popular', desc:'Get named in AI answers, with the content and monitoring to hold the spot.', items:['Everything in Starter','Full SEO & GEO strategy','AI answer monitoring across ChatGPT, Gemini & Perplexity','Blog writing that gets you quoted','Technical SEO','Competitor & share-of-answer tracking'], cta:'Choose Growth', featured:true},
+        {name:'Bespoke', tag:'', desc:'For businesses that want to own the answer in their category. Full-service, built around you.', items:['Everything in Growth','Digital PR & citation building','Priority support','Bespoke reporting'], cta:'Enquire'}
+      ].map(p => {
+        const inherits = p.items[0].startsWith('Everything in');
+        return { ...p, lead: inherits ? p.items[0] + ', plus' : 'Includes', list: inherits ? p.items.slice(1) : p.items,
+          frame: p.featured ? '2px solid #111' : '1px solid #d4d4d0', ctaBg: p.featured ? '#111' : '#fff', ctaFg: p.featured ? '#fff' : '#111' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
